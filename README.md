@@ -15,6 +15,7 @@ Enterprise-structured RESTful backend service for tracking daily meals, workouts
 - **Global Error Handling (`@RestControllerAdvice`):** Consistent, structured JSON error responses for `400`, `404`, `409`, and `500` without leaking stack traces or internal SQL details.
 - **Pagination & Filtering:** Spring Data `Pageable` support on meal and workout history endpoints.
 - **Security-First Configuration:** Externalized credentials via environment variables and gitignored `application-local.properties`, `spring.jpa.open-in-view=false`, and Jakarta Bean Validation (`@Valid`) on all request DTOs.
+- **Containerized Deployment (Docker):** Multi-stage Alpine `Dockerfile` running as a non-root user + `docker-compose.yml` orchestrating PostgreSQL (with healthcheck) and the Spring Boot API.
 
 ---
 
@@ -119,16 +120,35 @@ Interactive OpenAPI documentation is available at `http://localhost:8080/swagger
 - **Lombok**
 - **springdoc-openapi (Swagger UI)**
 - **JUnit 5**, **Mockito**, **AssertJ**
+- **Docker** (Multi-stage Alpine build) & **Docker Compose**
 
 ---
 
 ## Getting Started
 
-### Prerequisites
+### Option A: Run with Docker (One Command — Recommended)
+
+Requires only [Docker Desktop](https://www.docker.com/products/docker-desktop/) (no local Java or PostgreSQL setup needed):
+
+```bash
+docker compose up --build
+```
+
+- API & Swagger UI: `http://localhost:8080/swagger-ui.html`
+- PostgreSQL container exposed on host port `5433` (to avoid conflicting with local PostgreSQL on `5432`).
+- Optional: copy `.env.example` to `.env` to customize database credentials.
+- Stop and clean up containers:
+  ```bash
+  docker compose down
+  ```
+
+### Option B: Run Locally with Maven & PostgreSQL
+
+#### Prerequisites
 - JDK 17+
 - PostgreSQL 14+
 
-### 1. Create PostgreSQL Database
+#### 1. Create PostgreSQL Database
 ```sql
 CREATE DATABASE activity_tracker;
 ```
