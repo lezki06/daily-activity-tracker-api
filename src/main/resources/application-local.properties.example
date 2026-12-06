@@ -1,0 +1,5 @@
+# Copy this file to application-local.properties and enter your local PostgreSQL password.
+# application-local.properties is listed in .gitignore so credentials are never committed.
+spring.datasource.url=jdbc:postgresql://localhost:5432/activity_tracker
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
